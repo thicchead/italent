@@ -7,537 +7,102 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --bg: #0a0a0f;
-    --surface: #12121a;
-    --card: #1a1a26;
-    --border: #2a2a3a;
-    --accent: #5b8af5;
-    --accent2: #a78bfa;
-    --accent3: #34d399;
-    --text: #e8e8f0;
-    --muted: #6b6b80;
+    --bg: #0a0f0a;
+    --surface: #0f170f;
+    --card: #141f14;
+    --border: #1e2e1e;
+    --accent: #4ade80;
+    --accent2: #86efac;
+    --accent3: #4ade80;
+    --text: #e8f0e8;
+    --muted: #6b806b;
     --font-display: 'Syne', sans-serif;
     --font-mono: 'DM Mono', monospace;
   }
-
   html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: 14px; line-height: 1.7; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 1000; opacity: 0.5; }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-mono);
-    font-size: 14px;
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
-
-  /* ── NOISE OVERLAY ── */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 1000;
-    opacity: 0.5;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.2rem 3rem;
-    background: rgba(10,10,15,0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-logo {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1rem;
-    color: var(--accent);
-    letter-spacing: -0.02em;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 3rem; background: rgba(10,15,10,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: var(--font-display); font-weight: 800; font-size: 1rem; color: var(--accent); letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
   .nav-links a:hover { color: var(--accent); }
 
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 6rem 3rem 4rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(var(--border) 1px, transparent 1px),
-      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: 60px 60px;
-    opacity: 0.3;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black, transparent);
-  }
-
-  .hero-glow {
-    position: absolute;
-    width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(91,138,245,0.15) 0%, transparent 70%);
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 900px;
-  }
-
-  .hero-tag {
-    display: inline-block;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    padding: 0.3rem 0.8rem;
-    margin-bottom: 2rem;
-    animation: fadeUp 0.6s ease both;
-  }
-
-  .hero-name {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(3rem, 8vw, 7rem);
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-    margin-bottom: 1.5rem;
-    animation: fadeUp 0.6s 0.1s ease both;
-  }
-
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 6rem 3rem 4rem; position: relative; overflow: hidden; }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 60px 60px; opacity: 0.3; mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black, transparent); }
+  .hero-glow { position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(74,222,128,0.1) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .hero-tag { display: inline-block; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 0.3rem 0.8rem; margin-bottom: 2rem; animation: fadeUp 0.6s ease both; }
+  .hero-name { font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, 8vw, 7rem); line-height: 0.95; letter-spacing: -0.04em; margin-bottom: 1.5rem; animation: fadeUp 0.6s 0.1s ease both; }
   .hero-name span { color: var(--accent); }
+  .hero-sub { font-size: 0.9rem; color: var(--muted); max-width: 520px; animation: fadeUp 0.6s 0.2s ease both; line-height: 1.8; }
 
-  .hero-sub {
-    font-size: 0.9rem;
-    color: var(--muted);
-    max-width: 480px;
-    margin-bottom: 3rem;
-    animation: fadeUp 0.6s 0.2s ease both;
-  }
+  section { padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.75rem; }
+  .section-label::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--accent); opacity: 0.4; }
+  .section-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -0.03em; line-height: 1; margin-bottom: 3rem; }
 
-  .hero-stats {
-    display: flex;
-    gap: 3rem;
-    animation: fadeUp 0.6s 0.3s ease both;
-  }
-
-  .stat-num {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 2.5rem;
-    color: var(--accent);
-    display: block;
-    line-height: 1;
-  }
-
-  .stat-label {
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-  }
-
-  /* ── SECTIONS ── */
-  section {
-    padding: 6rem 3rem;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  .section-label {
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--accent);
-    margin-bottom: 0.75rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .section-label::after {
-    content: '';
-    flex: 1;
-    max-width: 60px;
-    height: 1px;
-    background: var(--accent);
-    opacity: 0.4;
-  }
-
-  .section-title {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    letter-spacing: -0.03em;
-    line-height: 1;
-    margin-bottom: 3rem;
-  }
-
-  /* ── ABOUT ── */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: start;
-  }
-
-  .about-text p {
-    color: var(--muted);
-    font-size: 0.85rem;
-    margin-bottom: 1rem;
-    line-height: 1.8;
-  }
-
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .about-text p { color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.8; }
   .about-text p strong { color: var(--text); }
-
-  .about-aside {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .tag-cloud {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .tag {
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 0.3rem 0.7rem;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    transition: all 0.2s;
-    cursor: default;
-  }
-
+  .about-aside { display: flex; flex-direction: column; gap: 1rem; }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .tag { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.3rem 0.7rem; border: 1px solid var(--border); color: var(--muted); transition: all 0.2s; cursor: default; }
   .tag:hover { border-color: var(--accent); color: var(--accent); }
+  .info-box { border: 1px solid var(--border); padding: 1.5rem; background: var(--card); position: relative; margin-bottom: 1rem; }
+  .info-box::before { content: attr(data-label); position: absolute; top: -0.6rem; left: 1rem; background: var(--card); padding: 0 0.4rem; color: var(--accent); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .info-box p { color: var(--muted); font-size: 0.8rem; line-height: 1.7; }
 
-  .ambition-box {
-    border: 1px solid var(--border);
-    padding: 1.5rem;
-    background: var(--card);
-    position: relative;
-  }
-
-  .ambition-box::before {
-    content: '//';
-    position: absolute;
-    top: -0.6rem;
-    left: 1rem;
-    background: var(--card);
-    padding: 0 0.4rem;
-    color: var(--accent);
-    font-size: 0.7rem;
-  }
-
-  .ambition-box p { color: var(--muted); font-size: 0.8rem; line-height: 1.7; }
-
-  /* ── ACTIVITIES GRID ── */
   .domain-section { margin-bottom: 4rem; }
-
-  .domain-header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .domain-icon {
-    width: 32px; height: 32px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1rem;
-    border: 1px solid var(--border);
-    flex-shrink: 0;
-  }
-
-  .domain-name {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1rem;
-    letter-spacing: -0.01em;
-  }
-
-  .domain-count {
-    margin-left: auto;
-    font-size: 0.65rem;
-    color: var(--accent);
-    letter-spacing: 0.1em;
-  }
-
-  .activities-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-
-  .activity-card {
-    background: var(--card);
-    padding: 1.25rem;
-    transition: background 0.2s;
-    position: relative;
-  }
-
+  .domain-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+  .domain-icon { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; border: 1px solid var(--border); flex-shrink: 0; color: var(--accent); }
+  .domain-name { font-family: var(--font-display); font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
+  .activities-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .activities-list-centered { display: flex; flex-wrap: wrap; justify-content: center; border: 1px solid var(--border); gap: 1px; background: var(--border); }
+  .activities-list-centered .activity-card { flex: 0 0 calc(50% - 1px); min-width: 280px; }
+  .activities-list-centered.single .activity-card { flex: 0 0 100%; max-width: 500px; }
+  .activity-card { background: var(--card); padding: 1.25rem; transition: background 0.2s; position: relative; }
   .activity-card:hover { background: var(--surface); }
-
-  .activity-card::after {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 2px;
-    background: var(--accent);
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-
+  .activity-card::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--accent); opacity: 0; transition: opacity 0.2s; }
   .activity-card:hover::after { opacity: 1; }
+  .activity-title { font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; margin-bottom: 0.4rem; letter-spacing: -0.01em; }
+  .activity-meta { font-size: 0.7rem; color: var(--muted); display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem; }
+  .activity-desc { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; line-height: 1.6; }
 
-  .activity-title {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 0.85rem;
-    margin-bottom: 0.4rem;
-    letter-spacing: -0.01em;
-  }
-
-  .activity-meta {
-    font-size: 0.7rem;
-    color: var(--muted);
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .activity-desc {
-    font-size: 0.75rem;
-    color: var(--muted);
-    margin-top: 0.5rem;
-    line-height: 1.6;
-  }
-
-  /* ── FEATURED ACTIVITIES ── */
-  .featured-grid {
-    display: grid;
-    gap: 2px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-
-  .featured-card {
-    background: var(--card);
-    display: grid;
-    grid-template-columns: 80px 1fr;
-    gap: 0;
-    transition: background 0.2s;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-  }
-
+  .featured-grid { display: grid; gap: 2px; background: var(--border); border: 1px solid var(--border); }
+  .featured-card { background: var(--card); display: grid; grid-template-columns: 80px 1fr; transition: background 0.2s; position: relative; overflow: hidden; }
   .featured-card:hover { background: var(--surface); }
-
-  .featured-num {
-    background: var(--bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 2rem;
-    color: var(--border);
-    border-right: 1px solid var(--border);
-    transition: color 0.2s;
-  }
-
+  .featured-num { background: var(--bg); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 800; font-size: 2rem; color: var(--border); border-right: 1px solid var(--border); transition: color 0.2s; }
   .featured-card:hover .featured-num { color: var(--accent); }
-
   .featured-body { padding: 2rem; }
+  .featured-domain { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 0.5rem; }
+  .featured-title { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; letter-spacing: -0.02em; margin-bottom: 0.75rem; line-height: 1.1; }
+  .featured-summary { color: var(--muted); font-size: 0.8rem; line-height: 1.7; margin-bottom: 1rem; }
+  .featured-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .ftag { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.2rem 0.6rem; border: 1px solid var(--border); color: var(--muted); }
 
-  .featured-domain {
-    font-size: 0.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    color: var(--accent);
-    margin-bottom: 0.5rem;
-  }
+  .reflection-panels { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 2rem; }
+  .refl-panel { background: var(--card); padding: 2rem 1.5rem; }
+  .refl-panel-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent3); margin-bottom: 0.75rem; }
+  .refl-panel p { font-size: 0.78rem; color: var(--muted); line-height: 1.7; }
 
-  .featured-title {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.4rem;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.75rem;
-    line-height: 1.1;
-  }
-
-  .featured-summary {
-    color: var(--muted);
-    font-size: 0.8rem;
-    line-height: 1.7;
-    margin-bottom: 1rem;
-  }
-
-  .featured-tags {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-
-  .ftag {
-    font-size: 0.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--border);
-    color: var(--muted);
-  }
-
-  /* ── REFLECTION DETAIL ── */
-  .reflection-panels {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin-top: 2rem;
-  }
-
-  .refl-panel {
-    background: var(--card);
-    padding: 2rem 1.5rem;
-  }
-
-  .refl-panel-label {
-    font-size: 0.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    color: var(--accent3);
-    margin-bottom: 0.75rem;
-  }
-
-  .refl-panel p {
-    font-size: 0.78rem;
-    color: var(--muted);
-    line-height: 1.7;
-  }
-
-  /* ── X-FACTOR ── */
-  .xfactor {
-    padding: 6rem 3rem;
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .xfactor-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-  }
-
-  .xfactor-pillars {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin-top: 2rem;
-  }
-
-  .pillar {
-    background: var(--card);
-    padding: 1.5rem;
-    position: relative;
-  }
-
-  .pillar-icon { font-size: 1.5rem; margin-bottom: 0.5rem; display: block; }
-
-  .pillar-name {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 0.85rem;
-    margin-bottom: 0.5rem;
-  }
-
+  .xfactor { padding: 6rem 3rem; background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .xfactor-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .xfactor-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 2rem; }
+  .pillar { background: var(--card); padding: 1.5rem; }
+  .pillar-icon { font-size: 1rem; margin-bottom: 0.5rem; display: block; color: var(--accent); }
+  .pillar-name { font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; margin-bottom: 0.5rem; }
   .pillar-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.6; }
+  .xfactor-text p { color: var(--muted); font-size: 0.85rem; line-height: 1.8; margin-bottom: 1rem; }
+  .xfactor-text strong { color: var(--text); }
 
-  .xfactor-text p {
-    color: var(--muted);
-    font-size: 0.85rem;
-    line-height: 1.8;
-    margin-bottom: 1rem;
-  }
+  footer { padding: 3rem; text-align: center; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.7rem; letter-spacing: 0.08em; }
 
-  /* ── FOOTER ── */
-  footer {
-    padding: 3rem;
-    text-align: center;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-  }
-
-  /* ── SCROLL ANIMATIONS ── */
-  .fade-in {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .fade-in.visible { opacity: 1; transform: none; }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: none; }
-  }
-
-  /* ── SCROLLBAR ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
   ::-webkit-scrollbar { width: 4px; }
   ::-webkit-scrollbar-track { background: var(--bg); }
   ::-webkit-scrollbar-thumb { background: var(--border); }
@@ -547,12 +112,10 @@
     .nav-links { display: none; }
     section { padding: 4rem 1.5rem; }
     .hero { padding: 5rem 1.5rem 3rem; }
-    .about-grid { grid-template-columns: 1fr; }
-    .reflection-panels { grid-template-columns: 1fr; }
-    .xfactor-inner { grid-template-columns: 1fr; }
-    .hero-stats { gap: 1.5rem; }
+    .about-grid, .reflection-panels, .xfactor-inner { grid-template-columns: 1fr; }
     .featured-card { grid-template-columns: 1fr; }
     .featured-num { display: none; }
+    .activities-list-centered .activity-card { flex: 0 0 100%; }
   }
 </style>
 </head>
@@ -565,324 +128,299 @@
     <li><a href="#activities">Activiteiten</a></li>
     <li><a href="#selected">Selectie</a></li>
     <li><a href="#reflection">Reflectie</a></li>
+    <li><a href="#xfactor">X-Factor</a></li>
   </ul>
 </nav>
 
-<!-- HERO -->
 <div class="hero">
   <div class="hero-grid"></div>
   <div class="hero-glow"></div>
   <div class="hero-content">
     <div class="hero-tag">I-Talent Portfolio · PXL Digital · 2025–2026</div>
     <h1 class="hero-name">Metehan<br><span>Karakoruk</span></h1>
-    <p class="hero-sub">PBA Toegepaste Informatica — Student met een passie voor AI, software-architectuur en internationale samenwerking.</p>
-    <div class="hero-stats">
-      <div>
-        <span class="stat-num">9</span>
-        <span class="stat-label">Seminaries</span>
-      </div>
-      <div>
-        <span class="stat-num">2</span>
-        <span class="stat-label">Innovatie­routes</span>
-      </div>
-      <div>
-        <span class="stat-num">137</span>
-        <span class="stat-label">Uur gepresteerd</span>
-      </div>
-      <div>
-        <span class="stat-num">3</span>
-        <span class="stat-label">Landen</span>
-      </div>
-    </div>
+    <p class="hero-sub">PBA Toegepaste Informatica – Softwaremanagement. Genkenaar met Turkse roots, een passie voor maatschappelijke IT en de overtuiging dat je nooit de slimste in de kamer moet zijn om te blijven groeien.</p>
   </div>
 </div>
 
-<!-- ABOUT -->
 <section id="about">
   <div class="section-label">01 · Over mij</div>
   <h2 class="section-title fade-in">Wie ben ik?</h2>
   <div class="about-grid fade-in">
     <div class="about-text">
-      <p>Mijn naam is <strong>Metehan Karakoruk</strong> en ik studeer PBA Toegepaste Informatica aan PXL Digital. Ik word gedreven door technologie, probleemoplossing en continue zelfontwikkeling.</p>
-      <p>Mijn interesses liggen bij <strong>softwareontwikkeling, kunstmatige intelligentie</strong> en het ontwerpen van systemen die een echte impact hebben. Ik houd ervan om niet enkel op het oppervlak te begrijpen hoe dingen werken, maar tot op de kern.</p>
-      <p>Uit de POP-sessies heb ik geleerd dat ik een <strong>analytisch en taakgericht profiel</strong> heb. Ik denk graag grondig na voor ik handel, en ik neem verantwoordelijkheid voor mijn werk. Tegelijk groei ik in proactieve teamcommunicatie.</p>
-      <p>Over <strong>3 tot 5 jaar</strong> zie ik mezelf als software engineer of solution architect, werkzaam in een internationale IT-omgeving waar AI en data centraal staan.</p>
+      <p>22 jaar, Genk, Turkse roots. Vriendelijk, geduldig, extravert — iemand die moeilijk opgeeft en graag werkt met mensen die open communiceren en kennis delen. Buiten de opleiding: zaalvoetbal, <strong>Borussia Dortmund</strong>, <strong>Golden State Warriors</strong>, de Fallout-serie en te veel boeken gekocht tijdens de 11/11-actie.</p>
+      <p>De brug tussen technologie en business trekt mij. Wat mij het meest voldoening geeft: de behoeften van niet-technische mensen vertalen naar werkbare oplossingen — zoals bij het IT-project voor <strong>GGZ Limburg</strong> en mijn stage bij <strong>Stad Genk</strong>.</p>
+      <p>Mijn <strong>Thalento-rapport</strong>: dominant <strong>Communiceren – Extravert</strong>, samenwerken <strong>Meewerkend</strong>, doen <strong>Uitvoerend</strong>, denken <strong>Impulsief</strong>. Sterk in afstemming en uitleg, werkpunt: proactief plannen rond deadlines.</p>
+      <p>Over 3–5 jaar: groot bedrijf, maatschappelijke of financiële sector, omringd door mensen die meer weten dan ik. Altijd blijven groeien — ooit misschien iets eigen.</p>
     </div>
     <div class="about-aside">
       <div class="tag-cloud">
-        <span class="tag">Artificial Intelligence</span>
-        <span class="tag">Software Architectuur</span>
-        <span class="tag">SAP</span>
-        <span class="tag">API Design</span>
-        <span class="tag">Cybersecurity</span>
-        <span class="tag">UX Thinking</span>
-        <span class="tag">Internationalisering</span>
-        <span class="tag">Teamwork</span>
-        <span class="tag">3D Web</span>
-        <span class="tag">Performance Testing</span>
+        <span class="tag">Java</span>
+        <span class="tag">Spring Boot</span>
+        <span class="tag">Flutter</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Git & GitHub</span>
+        <span class="tag">Scrum</span>
+        <span class="tag">Jira</span>
+        <span class="tag">BPMN</span>
+        <span class="tag">Requirements analyse</span>
+        <span class="tag">REST API's</span>
+        <span class="tag">Agile</span>
       </div>
-      <div class="ambition-box">
-        <p>// Ambitie<br><br>Werkzaam als solution architect in een internationale context. Bijdragen aan AI-gedreven projecten met maatschappelijke meerwaarde. Op termijn een team begeleiden en anderen inspireren.</p>
+      <div class="info-box" data-label="// Sterktes">
+        <p>Geduldig, extravert en vriendelijk. Ik geef moeilijk op, leer snel en kan technische complexiteit helder uitleggen aan niet-technisch publiek. Empassie voor maatschappelijke IT is mijn rode draad.</p>
+      </div>
+      <div class="info-box" data-label="// Ambitie">
+        <p>Groot bedrijf met groeikansen, maatschappelijke of financiële sector. Altijd omringd door mensen die meer weten dan ik — zo blijf je scherp. Op lange termijn leidinggevende verantwoordelijkheid om anderen te begeleiden. Ooit misschien iets eigen.</p>
+      </div>
+      <div class="info-box" data-label="// Trots op">
+        <p>IT-project voor GGZ Limburg: niet-technische mensen laten zien wat we konden bouwen op basis van hun noden. Een app met maatschappelijke meerwaarde. Dat is waarom ik IT doe.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ACTIVITIES -->
 <section id="activities">
   <div class="section-label">02 · Overzicht</div>
   <h2 class="section-title fade-in">Alle activiteiten</h2>
 
-  <!-- Seminaries -->
   <div class="domain-section fade-in">
     <div class="domain-header">
-      <div class="domain-icon">◈</div>
+      <div class="domain-icon">◆</div>
       <div class="domain-name">Seminaries</div>
-      <div class="domain-count">9 × PXL</div>
     </div>
     <div class="activities-list">
       <div class="activity-card">
         <div class="activity-title">Brightest: BDD &amp; ATDD</div>
-        <div class="activity-desc">Gedragsgedreven softwareontwikkeling met focus op acceptatiecriteria.</div>
-        <div class="activity-meta"><span>5 nov 2025</span><span>3 uur</span><span>PXL</span></div>
+        <div class="activity-desc">Gedragsgedreven softwareontwikkeling met acceptatiecriteria.</div>
+        <div class="activity-meta"><span>5 nov 2025</span><span>Corda Campus</span></div>
       </div>
       <div class="activity-card">
         <div class="activity-title">Secwise: Cyber Security &amp; Identity</div>
-        <div class="activity-desc">Moderne beveiligingsarchitecturen met focus op identiteitsbeheer.</div>
-        <div class="activity-meta"><span>12 nov 2025</span><span>3 uur</span><span>PXL</span></div>
+        <div class="activity-desc">Moderne beveiligingsarchitecturen en identiteitsbeheer.</div>
+        <div class="activity-meta"><span>12 nov 2025</span><span>Corda Campus</span></div>
       </div>
       <div class="activity-card">
         <div class="activity-title">Refleqt: Postman AI</div>
-        <div class="activity-desc">AI-functionaliteiten in Postman voor API-testen en automatisering.</div>
-        <div class="activity-meta"><span>26 nov 2025</span><span>3 uur</span><span>PXL</span></div>
+        <div class="activity-desc">AI-functionaliteiten voor API-testen en automatisering.</div>
+        <div class="activity-meta"><span>26 nov 2025</span><span>Corda Campus</span></div>
       </div>
       <div class="activity-card">
         <div class="activity-title">Inetum: Enterprise UX</div>
-        <div class="activity-desc">UX-design in grote organisaties: aanpak, schaal en gebruikersfocus.</div>
-        <div class="activity-meta"><span>10 dec 2025</span><span>3 uur</span><span>PXL</span></div>
+        <div class="activity-desc">UX-design op schaal in grote organisaties.</div>
+        <div class="activity-meta"><span>10 dec 2025</span><span>Corda Campus</span></div>
       </div>
       <div class="activity-card">
         <div class="activity-title">Nine Yards: User Story Mapping</div>
-        <div class="activity-desc">Van gebruikersverhalen tot een Minimum Viable Product.</div>
-        <div class="activity-meta"><span>11 mrt 2025</span><span>3 uur</span><span>PXL</span></div>
+        <div class="activity-desc">Van gebruikersverhalen naar een MVP.</div>
+        <div class="activity-meta"><span>11 mrt 2025</span><span>Corda Campus</span></div>
       </div>
       <div class="activity-card">
         <div class="activity-title">Refleqt: Performance Testing</div>
-        <div class="activity-desc">Inleiding tot performancetesten in moderne softwareprojecten.</div>
-        <div class="activity-meta"><span>1 apr 2025</span><span>3 uur</span><span>PXL</span></div>
+        <div class="activity-desc">Inleiding tot performancetesten in softwareprojecten.</div>
+        <div class="activity-meta"><span>1 apr 2025</span><span>Corda Campus</span></div>
       </div>
       <div class="activity-card">
         <div class="activity-title">Ericsson: The Path to 6G</div>
-        <div class="activity-desc">Evolutie van mobiele netwerken richting 6G en maatschappelijke impact.</div>
-        <div class="activity-meta"><span>22 apr 2025</span><span>3 uur</span><span>PXL</span></div>
+        <div class="activity-desc">Evolutie van mobiele netwerken en impact van 6G.</div>
+        <div class="activity-meta"><span>22 apr 2025</span><span>Corda Campus</span></div>
       </div>
       <div class="activity-card">
         <div class="activity-title">ACA Group: Treinvertrekken België</div>
-        <div class="activity-desc">Architectuur- en implementatiekeuzes achter een realistisch project.</div>
-        <div class="activity-meta"><span>29 apr 2025</span><span>3 uur</span><span>PXL</span></div>
+        <div class="activity-desc">Architectuurkeuzes achter een realistisch softwareproject.</div>
+        <div class="activity-meta"><span>29 apr 2025</span><span>Corda Campus</span></div>
       </div>
       <div class="activity-card">
         <div class="activity-title">Appfoundry: 3D Rendering in Web</div>
-        <div class="activity-desc">Van lage tot hoge fidelity 3D-rendering in webomgevingen.</div>
-        <div class="activity-meta"><span>6 mei 2025</span><span>3 uur</span><span>PXL</span></div>
+        <div class="activity-desc">3D-rendering van low tot high fidelity in webomgevingen.</div>
+        <div class="activity-meta"><span>6 mei 2025</span><span>Corda Campus</span></div>
       </div>
     </div>
   </div>
 
-  <!-- Innovatie -->
   <div class="domain-section fade-in">
     <div class="domain-header">
       <div class="domain-icon">◆</div>
       <div class="domain-name">Innovatie</div>
-      <div class="domain-count">50 uur</div>
     </div>
-    <div class="activities-list">
+    <div class="activities-list-centered">
       <div class="activity-card">
         <div class="activity-title">Innovatieroute AI/SAP</div>
-        <div class="activity-desc">Meerdaagse deep-dive in AI-integratie met SAP enterprise-systemen.</div>
-        <div class="activity-meta"><span>9–16 okt 2025</span><span>25 uur</span><span>PXL</span></div>
+        <div class="activity-desc">Meerdaagse deep-dive in AI-integratie met SAP enterprise-systemen. LLM's, prompt engineering, SAP BTP en Joule.</div>
+        <div class="activity-meta"><span>9–10 okt 2025</span><span>PXL</span></div>
       </div>
       <div class="activity-card">
-        <div class="activity-title">PXL Hackathon × Smart ICT</div>
-        <div class="activity-desc">Intensieve tweedaagse hackathon op Corda Campus met bedrijfspartner.</div>
-        <div class="activity-meta"><span>16–17 feb 2026</span><span>25 uur</span><span>Corda, Hasselt</span></div>
+        <div class="activity-title">PXL Hackathon × Smart ICT &amp; Code for Belgium 🏆</div>
+        <div class="activity-desc">Winnaar. Tweedaagse hackathon op Corda Campus met bedrijfspartner. AI-flow gebouwd voor OpenInzicht.be.</div>
+        <div class="activity-meta"><span>16–17 feb 2026</span><span>Corda, Hasselt</span></div>
       </div>
     </div>
   </div>
 
-  <!-- Persoonlijke ontwikkeling -->
   <div class="domain-section fade-in">
     <div class="domain-header">
-      <div class="domain-icon">◇</div>
+      <div class="domain-icon">◆</div>
       <div class="domain-name">Persoonlijke ontwikkeling</div>
-      <div class="domain-count">33 uur</div>
     </div>
     <div class="activities-list">
       <div class="activity-card">
         <div class="activity-title">Projectweek 2TIN</div>
-        <div class="activity-desc">Persoonlijke ontwikkeling, teamdynamiek en start Research Project.</div>
-        <div class="activity-meta"><span>feb–mrt 2025</span><span>27 uur</span><span>PXL</span></div>
+        <div class="activity-desc">Kernkwadranten, netwerken en feedback. Jobevent en projectenbeurs.</div>
+        <div class="activity-meta"><span>10–14 feb 2025</span><span>PXL, Hasselt</span></div>
       </div>
       <div class="activity-card">
-        <div class="activity-title">POP-sessie: Brein aan het werk!</div>
-        <div class="activity-desc">Strategieën voor deep work en omgaan met afleiding.</div>
-        <div class="activity-meta"><span>18 feb 2025</span><span>2 uur</span><span>PXL</span></div>
+        <div class="activity-title">POP: Brein aan het werk!</div>
+        <div class="activity-desc">Digitale overprikkeling, multitasking en deep work. Pomodoro, batchverwerking, Eisenhower-matrix.</div>
+        <div class="activity-meta"><span>18 feb 2025</span><span>Corda Campus</span></div>
       </div>
       <div class="activity-card">
-        <div class="activity-title">POP-sessie: POPping</div>
-        <div class="activity-desc">Persoonlijke ontwikkelingsplanning en zelfreflectie.</div>
-        <div class="activity-meta"><span>18 mrt 2025</span><span>2 uur</span><span>PXL</span></div>
+        <div class="activity-title">POP: POPping</div>
+        <div class="activity-desc">Feedback geven en ontvangen via het 4G-model. Johari venster: blinde vlekken zichtbaar maken.</div>
+        <div class="activity-meta"><span>18 mrt 2025</span><span>Corda Campus</span></div>
       </div>
       <div class="activity-card">
-        <div class="activity-title">POP-sessie: My Team and I</div>
-        <div class="activity-desc">Teamrollen, teamdynamiek en persoonlijk functioneren in groepen.</div>
-        <div class="activity-meta"><span>8 okt 2025</span><span>2 uur</span><span>PXL</span></div>
+        <div class="activity-title">POP: My Team and I</div>
+        <div class="activity-desc">Teamdynamiek via piramide van Lencioni. Teambuildingactiviteiten in de namiddag.</div>
+        <div class="activity-meta"><span>8 okt 2025</span><span>Corda Campus</span></div>
       </div>
     </div>
   </div>
 
-  <!-- Internationalisering -->
   <div class="domain-section fade-in">
     <div class="domain-header">
-      <div class="domain-icon">◉</div>
+      <div class="domain-icon">◆</div>
       <div class="domain-name">Internationalisering</div>
-      <div class="domain-count">30 uur</div>
     </div>
-    <div class="activities-list">
+    <div class="activities-list-centered single">
       <div class="activity-card">
-        <div class="activity-title">BusIT-week aan IBA</div>
-        <div class="activity-desc">Internationale BIP-week: multidisciplinaire samenwerking met Europese studenten.</div>
-        <div class="activity-meta"><span>6–11 apr 2025</span><span>30 uur</span><span>IBA, Internationaal</span></div>
+        <div class="activity-title">BusIT-week aan IBA, Kolding</div>
+        <div class="activity-desc">BIP-week in Denemarken met studenten van 5 nationaliteiten. VR-expo ontwerpen voor een museum, inclusief gamification en technologieselectie.</div>
+        <div class="activity-meta"><span>6–11 apr 2025</span><span>Kolding, Denemarken</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SELECTED ACTIVITIES -->
 <section id="selected">
   <div class="section-label">03 · Selectie</div>
-  <h2 class="section-title fade-in">Drie activiteiten in de kijker</h2>
+  <h2 class="section-title fade-in">Drie activiteiten die mij hebben gevormd</h2>
 
   <div class="featured-grid fade-in">
     <div class="featured-card">
       <div class="featured-num">01</div>
       <div class="featured-body">
-        <div class="featured-domain">Internationalisering</div>
+        <div class="featured-domain">Internationalisering · IBA Kolding, Denemarken · 6–11 apr 2025</div>
         <div class="featured-title">BusIT-week aan IBA</div>
-        <p class="featured-summary">Een week werken met internationale studenten aan een IT-businesscase. Pitchen voor een jury in het Engels. Ontdekken dat technologie een universele taal is — maar dat de mensen erachter vanuit hun eigen culturele context denken. De activiteit die mijn kijk op IT het meest heeft verbreed.</p>
+        <p class="featured-summary">Een week in Denemarken, een team van vijf nationaliteiten, één opdracht: een gamified VR-expo ontwerpen voor een museum. Ik nam de technologische haalbaarheid voor mijn rekening — welke VR-technologie is realistisch, hoe integreer je gamification zonder de cultuurervaring te verstoren? De grootste uitdaging was niet de techniek maar de mensen: verschillende werkculturen, ongelijke taakverdeling, communicatie over taal- en cultuurbarrières heen. Mijn aanpak: pragmatisch blijven, focus houden op het eindresultaat. De eindpresentatie voor een internationale jury werd positief ontvangen. Kolding heeft mijn kijk op samenwerken definitief veranderd.</p>
         <div class="featured-tags">
+          <span class="ftag">VR &amp; Gamification</span>
+          <span class="ftag">5 nationaliteiten</span>
           <span class="ftag">Intercultureel</span>
-          <span class="ftag">Presentatie</span>
-          <span class="ftag">IT + Business</span>
-          <span class="ftag">Engels</span>
+          <span class="ftag">Internationale jury</span>
         </div>
       </div>
     </div>
     <div class="featured-card">
       <div class="featured-num">02</div>
       <div class="featured-body">
-        <div class="featured-domain">Innovatie</div>
+        <div class="featured-domain">Innovatie · Corda Campus, Hasselt · 🏆 Winnaar</div>
         <div class="featured-title">PXL Hackathon × Smart ICT</div>
-        <p class="featured-summary">Twee dagen. Een team. Een deadline. Een bedrijfsprobleem oplossen van analyse tot werkende demo. De hackathon leerde mij meer over mezelf als developer dan een heel semester theorie: onder druk prioriteren, snel loslaten wat niet werkt, en een team gemotiveerd houden.</p>
+        <p class="featured-summary">48 uur. 6 mensen. De verhalenflow van OpenInzicht.be verbeteren met AI. Drie lagen: een AI die antwoorden herschrijft tot een coherent verhaal in de ik-vorm, een tweede die reformatteert, een derde die privacy en moderatie bewaakt via OpenRouter. Mijn rol: conceptuele architectuur en prompt engineering — iteratief testen en herschrijven tot de output klopte. De eerste prompts gaven foutieve output; door systematisch te herschrijven bereikten we de gewenste kwaliteit. Dat proces heeft mij de echte waarde van prompt engineering laten begrijpen. Resultaat: we wonnen. De les: innovatie gaat over de juiste oplossing, op het juiste moment, voor de juiste mensen.</p>
         <div class="featured-tags">
-          <span class="ftag">Tijdsdruk</span>
-          <span class="ftag">Prototype</span>
-          <span class="ftag">Teamwork</span>
-          <span class="ftag">Innovatie</span>
+          <span class="ftag">OpenInzicht.be</span>
+          <span class="ftag">OpenRouter</span>
+          <span class="ftag">Prompt Engineering</span>
+          <span class="ftag">Gewonnen 🏆</span>
         </div>
       </div>
     </div>
     <div class="featured-card">
       <div class="featured-num">03</div>
       <div class="featured-body">
-        <div class="featured-domain">Innovatie</div>
-        <div class="featured-title">Innovatieroute AI/SAP</div>
-        <p class="featured-summary">25 uur ondergedompeld in AI-integratie met SAP enterprise-systemen. Een wereld die ik niet kende, maar die fundamenteel is voor de IT-sector. Ik ontdekte hoe AI waarde creëert wanneer het wordt ingebed in bredere bedrijfsprocessen — en wat dat betekent voor mijn toekomst als IT-professional.</p>
+        <div class="featured-domain">Persoonlijke ontwikkeling · Corda Campus, Hasselt · 18 mrt 2025</div>
+        <div class="featured-title">POPping – Feedback: the Key to Improvement</div>
+        <p class="featured-summary">De minst spectaculaire activiteit op papier, maar de meest impactvolle in de praktijk. Vóór deze sessie ervoer ik feedback als een aanval — ik schoot automatisch in de verdediging. De sessie draaide dat volledig om. De simpele maar krachtige reframing: mensen die feedback geven, verwachten meer van je, omdat ze geloven dat je het in je hebt. Via het 4G-model (Gedrag, Gevoel, Gevolg, Gewenst) leerde ik feedback geven op een concrete, niet-aanvallende manier. Het Johari venster hielp mij mijn blinde vlekken zichtbaar maken. Sindsdien merk ik het verschil in teamprojecten, bij mijn stage bij Stad Genk en in alledaagse gesprekken.</p>
         <div class="featured-tags">
-          <span class="ftag">AI</span>
-          <span class="ftag">SAP</span>
-          <span class="ftag">Enterprise</span>
-          <span class="ftag">Deep Dive</span>
+          <span class="ftag">4G-model</span>
+          <span class="ftag">Johari venster</span>
+          <span class="ftag">Zelfkennis</span>
+          <span class="ftag">Veerkracht</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- REFLECTION -->
 <section id="reflection">
   <div class="section-label">04 · Eindreflectie</div>
   <h2 class="section-title fade-in">Wie ben ik geworden?</h2>
 
-  <div class="about-text fade-in" style="max-width:700px; margin-bottom: 2rem;">
-    <p>Het I-Talent traject was aanvankelijk iets wat ik zag als een verplichting naast de opleiding. Nu besef ik dat het de meest vormende component van mijn studies is geweest. De combinatie van technische verdieping, internationale ervaring en persoonlijke reflectie heeft mij een meer volledige kijk gegeven op wat het betekent om IT-professional te zijn.</p>
+  <div class="about-text fade-in" style="max-width: 720px; margin-bottom: 2.5rem;">
+    <p>Ik begon aan dit traject met een eerlijk gebrek aan verwachtingen. I-Talent leek mij een extra verplichting naast de echte opleiding. Nu denk ik daar heel anders over.</p>
+    <p>Dit traject heeft mij niet veranderd in iemand anders. Het heeft mij geholpen om <strong>duidelijker te zien wie ik al was</strong> — en wie ik wil worden. De drie geselecteerde activiteiten hebben mij elk op een andere manier gevormd. De BusIT-week heeft mijn wereld letterlijk groter gemaakt: ik heb gezien hoe studenten uit andere landen anders denken, anders communiceren en andere prioriteiten stellen. De hackathon heeft bewezen dat ik functioneer onder druk, ideeën kan omzetten in concrete oplossingen en dat een sterk team meer is dan de som van zijn delen — het feit dat we wonnen bevestigt dat. De POPping-sessie was op het eerste gezicht de kleinste activiteit van de drie, maar misschien wel de meest impactvolle: ze heeft letterlijk veranderd hoe ik omga met feedback.</p>
+    <p>Ik weet nu beter wanneer ik de leiding moet nemen en wanneer ik een stap terug doe. Ik weet dat mijn spontaniteit een troef is, maar dat planning en structuur die troef versterken. En ik weet dat kennis delen — iets wat ik van anderen verwacht — ook voor mezelf een kernwaarde is geworden.</p>
   </div>
 
   <div class="reflection-panels fade-in">
     <div class="refl-panel">
       <div class="refl-panel-label">// Sterktes</div>
-      <p>Analytisch sterk en snel lerend. Ik werk efficiënt onder druk en bewaar het overzicht. Ik kan technische complexiteit begrijpelijk maken voor anderen. Empassie en drive zijn mijn meest consistente eigenschappen doorheen het traject.</p>
+      <p>Geduldig, extravert en vriendelijk. Ik leer snel, werk efficiënt onder druk en geef moeilijk op. Ik kan technische complexiteit helder uitleggen aan niet-technische mensen. Empassie voor maatschappelijke IT is mijn rode draad.</p>
     </div>
     <div class="refl-panel">
       <div class="refl-panel-label">// Werkpunten</div>
-      <p>Te lang vasthouden aan een aanpak die niet werkt. Presentatievaardigheden voor niet-technisch publiek verder ontwikkelen. Proactieve communicatie in teamverband versterken. Professioneel netwerk actiever uitbouwen.</p>
+      <p>Deadlines bewuster aanpakken — ik erken dit patroon en wil er meer structuur in brengen. Presentatievaardigheden voor niet-technisch publiek verder aanscherpen. Professioneel netwerk actiever uitbouwen via LinkedIn en sector-events.</p>
     </div>
     <div class="refl-panel">
       <div class="refl-panel-label">// Volgende stappen</div>
-      <p>Dieper ingaan op AI-toepassingen in enterprise-context. LinkedIn-profiel actief bijhouden. Internationale samenwerking blijven opzoeken. Op termijn leidinggevende rol opnemen en anderen begeleiden.</p>
+      <p>Groot bedrijf, maatschappelijke of financiële sector, omringd door mensen die meer weten dan ik. Op termijn leidinggevende verantwoordelijkheid — om anderen te begeleiden, niet voor de macht. Ooit misschien iets eigen, als er een echte nood is die ik kan invullen.</p>
     </div>
   </div>
 </section>
 
-<!-- X-FACTOR -->
-<div class="xfactor">
+<div class="xfactor" id="xfactor">
   <div class="xfactor-inner">
     <div>
       <div class="section-label">05 · X-Factor</div>
-      <h2 class="section-title" style="font-size: clamp(2rem, 4vw, 3rem)">De X-Factor</h2>
+      <h2 class="section-title" style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.5rem;">Mijn X-Factor</h2>
       <div class="xfactor-pillars">
         <div class="pillar">
-          <span class="pillar-icon">🔥</span>
+          <span class="pillar-icon">◆</span>
           <div class="pillar-name">(Em)passie</div>
-          <p class="pillar-desc">Zichtbaar in de hackathon en de innovatieroute: ik ga verder dan wat gevraagd wordt.</p>
+          <p class="pillar-desc">Zichtbaar bij de hackathon, bij Stad Genk en bij GGZ Limburg: ik doe IT omdat het mensen helpt, niet omdat het cool klinkt.</p>
         </div>
         <div class="pillar">
-          <span class="pillar-icon">🚀</span>
+          <span class="pillar-icon">◆</span>
           <div class="pillar-name">Ondernemend &amp; Innovatief</div>
-          <p class="pillar-desc">Twee hackathondagen: van probleem naar werkend prototype. Dat is ondernemend handelen.</p>
+          <p class="pillar-desc">Van idee naar winnend AI-platform op OpenInzicht.be in 48 uur. De juiste oplossing, op het juiste moment, voor de juiste mensen.</p>
         </div>
         <div class="pillar">
-          <span class="pillar-icon">🌍</span>
+          <span class="pillar-icon">◆</span>
           <div class="pillar-name">Int. Samenwerking</div>
-          <p class="pillar-desc">BusIT-week IBA: werken met Europese studenten over culturele grenzen heen.</p>
+          <p class="pillar-desc">BusIT-week in Denemarken: 5 nationaliteiten, 1 team, 1 doel. Een blijvende verandering in hoe ik naar samenwerking kijk.</p>
         </div>
         <div class="pillar">
-          <span class="pillar-icon">⚡</span>
+          <span class="pillar-icon">◆</span>
           <div class="pillar-name">Multidisciplinariteit</div>
-          <p class="pillar-desc">AI + SAP + business + design: ik denk niet in vakjes maar in verbindingen.</p>
+          <p class="pillar-desc">AI + SAP + business + mensen: ik denk niet in vakjes, ik denk in verbindingen. Dat is wat Softwaremanagement mij heeft geleerd.</p>
         </div>
       </div>
     </div>
     <div class="xfactor-text">
-      <p>De X-Factor is niet één ding — het is een mentaliteit. Doorheen dit traject heb ik geleerd dat de beste IT-professionals niet enkel code schrijven. Ze begrijpen de context, werken samen over grenzen heen en blijven nieuwsgierig.</p>
-      <p>De BusIT-week toonde mij dat internationale samenwerking mij scherper maakt. De hackathon bewees dat ik functioneer onder druk. De innovatieroute bewees dat ik snel nieuwe domeinen kan betreden en er waarde uit haal.</p>
-      <p>Dat is mijn X-Factor: <strong>de bereidheid om over grenzen te gaan</strong> — letterlijk en figuurlijk — en er elke keer iets nieuws uit te leren.</p>
+      <p>De X-Factor is geen lijst met prestaties. Het is een mentaliteit. En als ik eerlijk naar dit traject kijk, herken ik die mentaliteit in alles wat ik heb gedaan.</p>
+      <p>Ik ben naar Denemarken gegaan zonder te weten wat ik zou tegenkomen. Ik heb twee dagen doorgewerkt op een hackathon en een winnend AI-platform opgeleverd. Ik heb feedback leren ontvangen als een signaal van vertrouwen in plaats van een aanval. En ik heb bij elke gelegenheid geprobeerd <strong>meer te leren dan gevraagd werd</strong>.</p>
+      <p>Alle vier de pijlers zijn aanwezig: empassie voor maatschappelijke IT, innovatief handelen onder druk, internationale samenwerking met mensen uit vijf landen, en een multidisciplinaire manier van denken waarbij technologie, business en mensen nooit gescheiden werelden zijn.</p>
+      <p>Mijn X-Factor: de bereidheid om over grenzen te gaan — letterlijk en figuurlijk — en er elke keer iets nieuws uit te halen. Niet omdat het moet, maar omdat ik moeilijk opgeef en altijd wil groeien. Dat is wie ik ben. En dat is wie ik wil blijven worden.</p>
     </div>
   </div>
 </div>
 
 <footer>
-  <p>Metehan Karakoruk · I-Talent Portfolio 2025–2026 · PXL Digital · PBA Toegepaste Informatica</p>
+  <p>Metehan Karakoruk · I-Talent Portfolio 2025–2026 · PXL Digital · PBA Toegepaste Informatica – Softwaremanagement</p>
 </footer>
 
 <script>
-  // Scroll animations
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); }
-    });
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.1 });
-
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 </script>
 </body>
